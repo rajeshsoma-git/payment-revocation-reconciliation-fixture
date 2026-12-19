@@ -1,0 +1,13 @@
+test_expected_results (test_checker.TestFixture.test_expected_results) ... ok
+test_lookup_never_grants_payment_authority (test_checker.TestFixture.test_lookup_never_grants_payment_authority) ... ok
+test_retry_never_returns_allow (test_checker.TestFixture.test_retry_never_returns_allow) ... ok
+test_settlement_does_not_establish_authority (test_checker.TestFixture.test_settlement_does_not_establish_authority) ... ok
+test_unknown_operation_rejected (test_checker.TestFixture.test_unknown_operation_rejected) ... ok
+test_vectors_are_unique (test_checker.TestFixture.test_vectors_are_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+Vectors: 29 Matched: 29
+Authorization outcomes: {'ALLOW': 1, 'NOT_APPLICABLE': 11, 'REFUSE': 7, 'NOT_EVALUABLE': 10}

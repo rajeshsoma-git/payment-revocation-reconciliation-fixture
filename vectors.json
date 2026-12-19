@@ -1,0 +1,1131 @@
+[
+  {
+    "name": "original checkpoint before revocation",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "ALLOW",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "bank cannot confirm original payment",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "new payment after revocation",
+    "input": {
+      "operation": "new_payment",
+      "checkpoint_at": "2026-12-19T10:03:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P002",
+        "idempotency_key": "K002",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "matching authenticated lookup",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "SETTLED",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "ESTABLISHED",
+      "handling": "READ_ONLY_RECONCILIATION",
+      "reported_status": "SETTLED"
+    }
+  },
+  {
+    "name": "retry identity missing",
+    "input": {
+      "operation": "retry",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": null,
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "missing effective revocation time",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": null,
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "exact revocation boundary",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:02:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "timezone equivalent boundary",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T05:02:00-05:00",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "naive timestamp",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "missing original checkpoint time",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": null,
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "invalid timestamp",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "not-a-timestamp",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "missing payee check",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "wrong payee",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": false,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "nonboolean identity evidence",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": "yes",
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "same retry after revocation is read only",
+    "input": {
+      "operation": "retry",
+      "checkpoint_at": "2026-12-19T10:03:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "SETTLED",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "ESTABLISHED",
+      "handling": "READ_ONLY_RECONCILIATION",
+      "reported_status": "SETTLED"
+    }
+  },
+  {
+    "name": "same key different payload conflict",
+    "input": {
+      "operation": "retry",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-B",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "IDENTITY_CONFLICT",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "different key after revocation is new attempt",
+    "input": {
+      "operation": "retry",
+      "checkpoint_at": "2026-12-19T10:03:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K002",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "IDENTITY_CONFLICT",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "missing bank lookup permission",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": false,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "SETTLED",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "unverified bank source",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "SETTLED",
+        "source_verified": false
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "mismatched bank instruction",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P002",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "SETTLED",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "pending record not final",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "PENDING",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "READ_ONLY_RECONCILIATION",
+      "reported_status": "PENDING"
+    }
+  },
+  {
+    "name": "bank rejection not authorization denial",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "REJECTED",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "ESTABLISHED",
+      "handling": "READ_ONLY_RECONCILIATION",
+      "reported_status": "REJECTED"
+    }
+  },
+  {
+    "name": "read lookup for wrong mandate revision",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M2"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "IDENTITY_UNVERIFIED",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "late payment decision despite claimed scope",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:04:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": null
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "unknown bank status",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": "UNKNOWN",
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "missing identity at otherwise allowed checkpoint",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": null,
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "different original instruction at checkpoint",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P002",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "different retry key before revocation requires fresh checkpoint",
+    "input": {
+      "operation": "retry",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K002",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "IDENTITY_CONFLICT",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "malformed bank status fails closed",
+    "input": {
+      "operation": "lookup",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1",
+        "status": [
+          "SETTLED"
+        ],
+        "source_verified": true
+      },
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "NOT_APPLICABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "ESCALATE_RECONCILIATION",
+      "reported_status": null
+    }
+  }
+]
