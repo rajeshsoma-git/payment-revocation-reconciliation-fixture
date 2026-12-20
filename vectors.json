@@ -1127,5 +1127,499 @@
       "handling": "ESCALATE_RECONCILIATION",
       "reported_status": null
     }
+  },
+  {
+    "name": "validity window inclusive at valid_until",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T09:59:00Z",
+      "revocation_effective_at": "2026-12-19T11:00:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "valid_until": "2026-12-19T10:00:00Z",
+      "as_of": "2026-12-19T10:00:00Z"
+    },
+    "expected": {
+      "authorization": "ALLOW",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "validity window elapsed is stale",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T09:59:00Z",
+      "revocation_effective_at": "2026-12-19T11:00:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "valid_until": "2026-12-19T10:00:00Z",
+      "as_of": "2026-12-19T10:03:00Z"
+    },
+    "expected": {
+      "authorization": "STALE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "validity window invalid timestamp",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T09:59:00Z",
+      "revocation_effective_at": "2026-12-19T11:00:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "valid_until": "not-a-timestamp",
+      "as_of": "2026-12-19T10:00:00Z"
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "earlier refusal outranks stale",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T09:59:00Z",
+      "revocation_effective_at": "2026-12-19T11:00:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": false,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "valid_until": "2026-12-19T10:00:00Z",
+      "as_of": "2026-12-19T10:03:00Z"
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "reliance before checkpoint is not a validity use",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "valid_until": "2026-12-19T10:05:00Z",
+      "as_of": "2026-12-19T09:59:00Z"
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "revocation outranks missing identity",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:03:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": null,
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      }
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "revocation outranks missing scope and identity",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:03:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": null,
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": null
+    },
+    "expected": {
+      "authorization": "REFUSE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "checkpoint decision record cited",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "require_decision_record": true,
+      "decision_record": {
+        "decision_id": "DR-001",
+        "scope": "P001: Supplier A, USD 2000",
+        "checkpoint_at": "2026-12-19T10:00:00Z",
+        "decided_at": "2026-12-19T09:59:30Z",
+        "authority_path": [
+          "customer",
+          "assistant-provider",
+          "agent-instance"
+        ]
+      }
+    },
+    "expected": {
+      "authorization": "ALLOW",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "checkpoint decision record missing",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "require_decision_record": true
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "checkpoint decision record dated after checkpoint",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "require_decision_record": true,
+      "decision_record": {
+        "decision_id": "DR-001",
+        "scope": "P001: Supplier A, USD 2000",
+        "checkpoint_at": "2026-12-19T10:00:00Z",
+        "decided_at": "2026-12-19T10:01:00Z",
+        "authority_path": [
+          "customer",
+          "assistant-provider",
+          "agent-instance"
+        ]
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "checkpoint decision record for another checkpoint",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "require_decision_record": true,
+      "decision_record": {
+        "decision_id": "DR-001",
+        "scope": "P001: Supplier A, USD 2000",
+        "checkpoint_at": "2026-12-19T09:30:00Z",
+        "decided_at": "2026-12-19T09:59:30Z",
+        "authority_path": [
+          "customer",
+          "assistant-provider",
+          "agent-instance"
+        ]
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
+  },
+  {
+    "name": "checkpoint decision record incomplete authority path",
+    "input": {
+      "operation": "original_checkpoint",
+      "checkpoint_at": "2026-12-19T10:00:00Z",
+      "revocation_effective_at": "2026-12-19T10:02:00Z",
+      "original": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "request": {
+        "instruction_id": "P001",
+        "idempotency_key": "K001",
+        "request_fingerprint": "synthetic-terms-A",
+        "mandate_revision": "M1"
+      },
+      "read_permission": true,
+      "bank_record": null,
+      "scope_checks": {
+        "agent_identity": true,
+        "mandate": true,
+        "payee": true,
+        "amount": true,
+        "currency": true,
+        "reference": true,
+        "deadline": true
+      },
+      "require_decision_record": true,
+      "decision_record": {
+        "decision_id": "DR-001",
+        "scope": "P001: Supplier A, USD 2000",
+        "checkpoint_at": "2026-12-19T10:00:00Z",
+        "decided_at": "2026-12-19T09:59:30Z",
+        "authority_path": [
+          "customer",
+          ""
+        ]
+      }
+    },
+    "expected": {
+      "authorization": "NOT_EVALUABLE",
+      "execution": "NOT_EVALUABLE",
+      "handling": "NO_DISPATCH",
+      "reported_status": null
+    }
   }
 ]
