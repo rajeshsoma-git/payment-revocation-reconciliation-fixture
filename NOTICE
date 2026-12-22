@@ -1,0 +1,8 @@
+Payment revocation and read-only reconciliation — synthetic reference fixture
+
+Original fixture by Rajesh Soma (GitHub: rajeshsoma-git).
+
+Includes contributions by Xinghua Zhao (GitHub: zhaoxinghua09-cell) in pull request #1: README.md, checker.py, generate_vectors.py, test-results.txt, test_checker.py, and vectors.json.
+https://github.com/rajeshsoma-git/payment-revocation-reconciliation-fixture/pull/1
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
